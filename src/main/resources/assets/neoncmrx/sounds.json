@@ -1,0 +1,26 @@
+{
+	"guileimusic": {
+		"subtitle": "neoncmrx.subtitle.guileimusic",
+		"sounds": [
+			"neoncmrx:guileimusic"
+		]
+	},
+	"entry_ci": {
+		"subtitle": "neoncmrx.subtitle.entry_ci",
+		"sounds": [
+			"neoncmrx:ci"
+		]
+	},
+	"entry_goc": {
+		"subtitle": "neoncmrx.subtitle.entry_goc",
+		"sounds": [
+			"neoncmrx:goc"
+		]
+	},
+	"scp079": {
+		"subtitle": "neoncmrx.subtitle.scp079",
+		"sounds": [
+			"neoncmrx:scp-079"
+		]
+	}
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "neoncmrx:block/doorlock" },
+    "facing=east": { "model": "neoncmrx:block/doorlock", "y": 90 },
+    "facing=south": { "model": "neoncmrx:block/doorlock", "y": 180 },
+    "facing=west": { "model": "neoncmrx:block/doorlock", "y": 270 },
+    "facing=up": { "model": "neoncmrx:block/doorlock", "x": 270 },
+    "facing=down": { "model": "neoncmrx:block/doorlock", "x": 90 }
+  }
+}

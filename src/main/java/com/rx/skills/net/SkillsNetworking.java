@@ -32,6 +32,8 @@ import com.rx.skills.Skill;
 import com.rx.skills.SkillCooldownManager;
 import com.rx.skills.SkillRegistry;
 import com.rx.skills.SoundPlayRegistry;
+import com.rx.skills.SoundPlayService;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -1151,7 +1153,7 @@ public final class SkillsNetworking {
         }
     }
 
-    /** C2S：音效播放请求（音效 id + 目标选择器/玩家名，控制面板「音效播放」）。 */
+    /** C2S：音效播放请求（音效 id + 目标选择器/玩家名，控制面板「音效播放」；v1.6.10 跟随目标）。 */
     public static final class SoundPlayPacket {
         final String soundId;
         final String target;
@@ -1187,12 +1189,27 @@ public final class SkillsNetworking {
                                 "§c【音效播放】目标不在线或无效：" + msg.target), true);
                         return;
                     }
-                    String command = "playsound " + entry.eventId() + " master " + target;
-                    player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
-                    player.displayClientMessage(Component.literal(
-                            "§a【音效播放】已播放 " + entry.label() + " → " + target), true);
-                    RxSkillsMod.LOGGER.info("[RxSkills] 音效播放: sound={}, target={}, operator={}",
-                            entry.eventId(), target, player.getName().getString());
+                    try {
+                        int sent = SoundPlayService.playFollowing(
+                                player.createCommandSourceStack(), target, entry);
+                        if (sent < 0) {
+                            player.displayClientMessage(Component.literal(
+                                    "§c【音效播放】音效尚未注册：" + entry.eventId()), true);
+                            return;
+                        }
+                        if (sent == 0) {
+                            player.displayClientMessage(Component.literal(
+                                    "§c【音效播放】没有找到可播放的目标：" + target), true);
+                            return;
+                        }
+                        player.displayClientMessage(Component.literal(
+                                "§a【音效播放】已播放（实时跟随目标）：" + entry.label() + " → " + target), true);
+                        RxSkillsMod.LOGGER.info("[RxSkills] 音效播放（跟随目标）: sound={}, target={}, packets={}, operator={}",
+                                entry.eventId(), target, sent, player.getName().getString());
+                    } catch (CommandSyntaxException e) {
+                        player.displayClientMessage(Component.literal(
+                                "§c【音效播放】目标选择器无效：" + e.getMessage()), true);
+                    }
                 }, () -> player.displayClientMessage(Component.literal(
                         "§c【音效播放】未知音效：" + msg.soundId), true));
             });

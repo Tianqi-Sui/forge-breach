@@ -527,7 +527,7 @@ public class SkillManageScreen extends Screen {
         String label = SoundPlayRegistry.getById(soundId)
                 .map(SoundPlayRegistry.SoundEntry::label).orElse(soundId);
         SkillsNetworking.CHANNEL.sendToServer(new SkillsNetworking.SoundPlayPacket(soundId, selectedPlayerName));
-        statusText = "已请求播放: " + label + " → " + selectedPlayerName;
+        statusText = "已请求播放（实时跟随目标）: " + label + " → " + selectedPlayerName;
     }
 
     /** 请求服务端刷新支援编队（仅旁观模式的观察者会被分配角色）。 */

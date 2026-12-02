@@ -292,12 +292,24 @@ public class RxSkillsMod {
             ctx.getSource().sendFailure(Component.literal("§c目标不在线或无效：" + targetArg));
             return 0;
         }
-        String command = "playsound " + entry.eventId() + " master " + target;
-        ctx.getSource().getServer().getCommands().performPrefixedCommand(ctx.getSource(), command);
-        ctx.getSource().sendSuccess(() -> Component.literal(
-                "§a音效播放：" + entry.label() + " → " + target), false);
-        LOGGER.info("[ForgeBreach] /startsound: sound={}, target={}", entry.eventId(), target);
-        return 1;
+        try {
+            int sent = SoundPlayService.playFollowing(ctx.getSource(), target, entry);
+            if (sent < 0) {
+                ctx.getSource().sendFailure(Component.literal("§c音效尚未注册：" + entry.eventId()));
+                return 0;
+            }
+            if (sent == 0) {
+                ctx.getSource().sendFailure(Component.literal("§c没有找到可播放的目标：" + target));
+                return 0;
+            }
+            ctx.getSource().sendSuccess(() -> Component.literal(
+                    "§a音效播放（实时跟随目标）：" + entry.label() + " → " + target), false);
+            LOGGER.info("[ForgeBreach] /startsound: sound={}, target={}, packets={}", entry.eventId(), target, sent);
+            return 1;
+        } catch (CommandSyntaxException e) {
+            ctx.getSource().sendFailure(Component.literal("§c目标选择器无效：" + e.getMessage()));
+            return 0;
+        }
     }
 
     /** /runwork 执行体：title 为空表示不渲染文字（读条仅图片+进度条）。 */
@@ -315,7 +327,7 @@ public class RxSkillsMod {
     private void commonSetup(final FMLCommonSetupEvent event) {
         // 注册网络通道与全部数据包（必须在 enqueueWork 中完成，避免注册表并发问题）
         event.enqueueWork(SkillsNetworking::register);
-        LOGGER.info("[ForgeBreach] 模组已加载 v1.6.9（Forge 1.20.1），技能池 14 个；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound");
+        LOGGER.info("[ForgeBreach] 模组已加载 v1.6.10（Forge 1.20.1），技能池 14 个；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标）");
     }
 
     /** 注册炮台与诡雷实体属性：50 血量、不移动、免疫击退（MOD 总线事件，必须在实体类型注册后生效）。 */

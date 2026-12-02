@@ -5,7 +5,7 @@ Minecraft **1.20.1** / **Forge 47.x** 的服务器与通用模组，模组 ID �
 ## 下载
 
 - [最新构建与历史版本](https://github.com/Tianqi-Sui/forge-breach/releases)
-- 当前版本：**1.6.9**
+- 当前版本：**1.6.10**
 - Release 附件包含可直接放入 `mods` 的构建产物；GitHub 同时提供每个版本的源码压缩包。
 
 ## 主要功能
@@ -16,12 +16,13 @@ Minecraft **1.20.1** / **Forge 47.x** 的服务器与通用模组，模组 ID �
 - CI 警告条固定居中，警示条纹只在实际框体内裁切滚动。
 - 观察者切换后 YSM 使用 `default` 模型，显示对应玩家的正版皮肤。
 - 控制面板「音效播放」：选择左列玩家后播放 CI、GOC 或 SCP-079 入场音效。
+- 音效通过实体绑定声音包播放，会实时跟随目标玩家/实体；不再在固定坐标生成声音源。
 - `/startsound <目标选择器> <音效>`：目标支持 `@p`、`@s`、`@a`、`@e` 或在线玩家名；音效支持 `entry_ci`、`entry_goc`、`scp079`，以及 `ci`、`goc`、`scp-079` 别名。
 
 ## 安装
 
 1. 安装 Minecraft 1.20.1 与 Forge 47.x。
-2. 将 Release 中的 `forge-breach-1.6.9.jar` 放入客户端和服务端的 `mods`。
+2. 将 Release 中的 `forge-breach-1.6.10.jar` 放入客户端和服务端的 `mods`。
 3. 同时安装 **GeckoLib 4.8.4**（`geckolib-forge-1.20.1-4.8.4.jar`）。
 4. 客户端与服务端必须使用相同版本；当前网络协议为 `6`。
 

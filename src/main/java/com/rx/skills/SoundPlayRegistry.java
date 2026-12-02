@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * 音效播放注册表（v1.6.8 控制面板；v1.6.9 增加 /startsound 指令）。
+ * 音效播放注册表（v1.6.8 控制面板；v1.6.9 增加 /startsound 指令；v1.6.10 改为跟随目标实体播放）。
  * <p>
  * 客户端只发送音效 id，服务端按本表映射到实际注册的 SoundEvent，
  * 避免客户端伪造任意声音资源。目标选择器由服务端白名单校验。

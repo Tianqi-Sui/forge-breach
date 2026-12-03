@@ -24,21 +24,63 @@ public final class RoleItemRegistry {
     /** 角色 -> 该角色绑定技能 id 列表（可为空，见各技能 {@code SKILL_ID}） */
     private static final Map<String, List<String>> ROLE_SKILLS = new LinkedHashMap<>();
 
-    /** 角色 -> YSM 模型 id（v1.5.2 GOC 三角色；v1.5.3 增加 D级人员四角色；v1.6.1 观察者回退正版皮肤；v1.6.5 科研人员五角色） */
+    /**
+     * 角色 -> YSM 模型 id（v1.7.5 按 YSM custom 目录补齐现有角色映射）。
+     * <p>
+     * 有对应模型的角色使用 custom 模型；没有对应模型的角色显式回退 {@code default}，
+     * 避免切换角色后残留上一个角色的模型。{@code scp811} 暂无对应现有角色，
+     * {@code sci_speedwone} 按此前要求不启用。
+     */
     private static final Map<String, String> YSM_MODEL_BY_ROLE = Map.ofEntries(
+            // 基金会
+            Map.entry("MTF 士兵", "default"),
+            Map.entry("MTF 医疗兵", "default"),
+            Map.entry("MTF 中尉", "mtf_commander"),
+            Map.entry("MTF 安全主管", "mtf_internal"),
+            Map.entry("设施主管", "default"),
+            Map.entry("九尾狐 士兵", "default"),
+            Map.entry("九尾狐 狙击手", "default"),
+            Map.entry("九尾狐 战斗专家", "default"),
+            Map.entry("九尾狐 道具专家", "default"),
+            Map.entry("九尾狐 指挥官", "default"),
+            // 混沌分裂者
+            Map.entry("混沌分裂者 士兵", "ci_soldier"),
+            Map.entry("混沌分裂者 扫描专员", "ci_scanner"),
+            Map.entry("混沌分裂者 恶魔", "ci_demoman"),
+            Map.entry("混沌分裂者 重装", "ci_juggernaut"),
+            Map.entry("混沌分裂者 指挥官", "ci_commander"),
+            // 蛇之手
+            Map.entry("蛇之手 士兵", "sh_soldier"),
+            Map.entry("蛇之手 特种专员", "sh_chemist"),
+            Map.entry("蛇之手 疯子", "default"),
+            Map.entry("蛇之手 指挥官", "sh_commander"),
+            Map.entry("蛇之手 间谍", "default"),
+            // 美国陆军 / 特异事故处
+            Map.entry("特异事故处 士兵", "uiu_soldier"),
+            Map.entry("特异事故处 战斗专家", "default"),
+            Map.entry("特异事故处 特别专员", "uiu_specialist"),
+            Map.entry("特异事故处 指挥官", "uiu_commander"),
+            Map.entry("特异事故处 渗透者", "uiu_infiltrator"),
+            // 全球超自然联盟
             Map.entry("GOC 士兵", "goc_soldier"),
             Map.entry("GOC 重装士兵", "goc_juggernaut"),
             Map.entry("GOC 指挥官", "goc_commander"),
-            Map.entry("D级人员", "d_class_normal"),
-            Map.entry("D级人员 黑客", "d_class_hacker"),
-            Map.entry("D级人员 胖逼", "d_class_fat"),
-            Map.entry("D级人员 摔角手", "d_class_wrestler"),
+            // 科研人员
             Map.entry("医生", "sci_medic"),
             Map.entry("科研人员", "sci_scientist"),
             Map.entry("高级研究员", "sci_researcher"),
             Map.entry("人事主管", "sci_personnel"),
             Map.entry("道德伦理检查官", "sci_ethics"),
             Map.entry("科研助手", "sci_assistant"),
+            // D级人员
+            Map.entry("D级人员", "d_class_normal"),
+            Map.entry("D级人员 黑客", "d_class_hacker"),
+            Map.entry("D级人员 胖逼", "d_class_fat"),
+            Map.entry("D级人员 摔角手", "d_class_wrestler"),
+            // SCP
+            Map.entry("SCP-912", "scp912"),
+            // 未知
+            Map.entry("未分配", "default"),
             Map.entry("观察者", "default"));
 
     static {

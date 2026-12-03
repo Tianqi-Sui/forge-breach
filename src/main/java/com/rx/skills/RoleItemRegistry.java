@@ -128,12 +128,13 @@ public final class RoleItemRegistry {
                 "/give @p minecraft:splash_potion{Potion:\"minecraft:healing\"}"));
 
         // 9. 混沌分裂者 指挥官：技能 武装（1号位）+ 监控黑入（2号位，v1.3.3 由战场上的勇士改为监控黑入）；
-        // SR-3M + 手枪盾 + 两颗手雷
+        // SR-3M + 手枪盾 + 两颗手雷 + 全类型创造弹药箱（v1.7.4 新增）
         ROLE_SKILLS.put("混沌分裂者 指挥官", List.of("armed", "monitorhack"));
         ITEM_COMMANDS.put("混沌分裂者 指挥官", List.of(
                 "/give @p tacz:modern_kinetic_gun{GunId:\"ccrp:sr_3m\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:44,HasBulletInBarrel:1b,AttachmentEXTENDED_MAG:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"ccrp:ammo_mod_hap\"}},AttachmentMUZZLE:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"ccrp:muzzle_sr_3m_silencer\"}},AttachmentSCOPE:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"tacz:sight_coyote\"}},AttachmentSTOCK:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"classicr:b5_stock_sand\"}}}",
                 "/give @p tacz:modern_kinetic_gun{GunId:\"ccrp:shield_ots33\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:18,HasBulletInBarrel:1b,AttachmentLASER:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"tacz:laser_compact\"}},AttachmentMUZZLE:{Count:1b,id:\"tacz:attachment\",tag:{AttachmentId:\"tacz:muzzle_silencer_ptilopsis\"}}}",
-                "/give @p lrtactical:throwable{ThrowableId:\"lrtactical:rgn\"} 2"));
+                "/give @p lrtactical:throwable{ThrowableId:\"lrtactical:rgn\"} 2",
+                "/give @p tacz:ammo_box{AllTypeCreative:1b}"));
 
         // 10. 混沌分裂者 扫描专员：技能 监控黑入；SPR-15射手步枪 + 一颗手雷 + 一颗烟雾弹 + 全类型弹药箱
         ROLE_SKILLS.put("混沌分裂者 扫描专员", List.of("monitorhack"));

@@ -74,6 +74,10 @@ dependencies {
     // GeckoLib 动画库（炮台实体动画，v1.2.3 新增）
     // 与 GOC 相同使用 flatDir + fg.deobf，确保开发/专用服务端拿到 SRG 反混淆版本
     implementation fg.deobf('geckolib:geckolib-forge-1.20.1:4.8.4')
+    // v1.7.3：Timeless and Classics Zero（TaCZ）编译依赖。
+    // 仅编译期引用 TaCZ 的公开 API（IGun / IAttachment / TimelessAPI / AttachmentItemBuilder），
+    // 运行时由整合包内的 tacz-1.20.1-1.1.8-hotfix2.jar 提供，不打进本模组 jar。
+    compileOnly files('libs/tacz-1.20.1-1.1.8-hotfix2.jar')
 }
 
 jar {

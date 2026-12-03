@@ -17,8 +17,14 @@
 			"neoncmrx:goc"
 		]
 	},
+	"mtf_start": {
+		"subtitle": "neoncmrx.subtitle.mtf_start",
+		"sounds": [
+			"neoncmrx:mtf-start"
+		]
+	},
 	"scp079": {
-		"subtitle": "neoncmrx.subtitle.scp079",
+		"subtitle": "neoncmrx.subtitle.cd_start",
 		"sounds": [
 			"neoncmrx:scp-079"
 		]

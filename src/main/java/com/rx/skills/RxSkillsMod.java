@@ -104,10 +104,14 @@ public class RxSkillsMod {
     public static final RegistryObject<SoundEvent> ENTRY_GOC =
             SOUND_EVENTS.register("entry_goc", () -> SoundEvent.createVariableRangeEvent(
                     new ResourceLocation(MOD_ID, "entry_goc")));
-    /** v1.6.8：控制面板「音效播放」新增 SCP-079。 */
+    /** v1.6.8：控制面板「音效播放」新增 SCP-079（v1.7.2 显示名改为 C-D-start）。 */
     public static final RegistryObject<SoundEvent> SCP079 =
             SOUND_EVENTS.register("scp079", () -> SoundEvent.createVariableRangeEvent(
                     new ResourceLocation(MOD_ID, "scp079")));
+    /** v1.7.2：控制面板「音效播放」新增 MTF-start。 */
+    public static final RegistryObject<SoundEvent> MTF_START =
+            SOUND_EVENTS.register("mtf_start", () -> SoundEvent.createVariableRangeEvent(
+                    new ResourceLocation(MOD_ID, "mtf_start")));
 
     /** 物品与方块注册：SCP-409 武器/物品、SCP-409 方块（可右键回收）与冰雕方块（击杀留痕）。 */
     public static final DeferredRegister<Item> ITEMS =
@@ -327,7 +331,7 @@ public class RxSkillsMod {
     private void commonSetup(final FMLCommonSetupEvent event) {
         // 注册网络通道与全部数据包（必须在 enqueueWork 中完成，避免注册表并发问题）
         event.enqueueWork(SkillsNetworking::register);
-        LOGGER.info("[ForgeBreach] 模组已加载 v1.6.10（Forge 1.20.1），技能池 14 个；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标）");
+        LOGGER.info("[ForgeBreach] 模组已加载 v1.7.2（Forge 1.20.1），技能池 14 个；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标；新增 MTF-start，SCP-079 更名为 C-D-start）");
     }
 
     /** 注册炮台与诡雷实体属性：50 血量、不移动、免疫击退（MOD 总线事件，必须在实体类型注册后生效）。 */

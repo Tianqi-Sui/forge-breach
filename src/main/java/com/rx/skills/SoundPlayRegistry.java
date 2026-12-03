@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * 音效播放注册表（v1.6.8 控制面板；v1.6.9 增加 /startsound 指令；v1.6.10 改为跟随目标实体播放）。
+ * 音效播放注册表（v1.6.8 控制面板；v1.6.9 增加 /startsound 指令；v1.6.10 改为跟随目标实体播放；v1.7.2 新增 MTF-start 与 C-D-start）。
  * <p>
  * 客户端只发送音效 id，服务端按本表映射到实际注册的 SoundEvent，
  * 避免客户端伪造任意声音资源。目标选择器由服务端白名单校验。
@@ -21,7 +21,8 @@ public final class SoundPlayRegistry {
     private static final List<SoundEntry> SOUNDS = List.of(
             new SoundEntry("entry_ci", "CI突袭小组入场音效", "neoncmrx:entry_ci"),
             new SoundEntry("entry_goc", "GOC攻击小组入场音效", "neoncmrx:entry_goc"),
-            new SoundEntry("scp079", "SCP-079", "neoncmrx:scp079"));
+            new SoundEntry("mtf_start", "MTF-start", "neoncmrx:mtf_start"),
+            new SoundEntry("scp079", "C-D-start", "neoncmrx:scp079"));
 
     private SoundPlayRegistry() {
     }
@@ -43,10 +44,14 @@ public final class SoundPlayRegistry {
         return SOUNDS.stream().filter(entry ->
                 entry.id().equalsIgnoreCase(normalized)
                         || entry.eventId().equalsIgnoreCase(normalized)
-                        || entry.label().equals(normalized)
+                        || entry.label().equalsIgnoreCase(normalized)
                         || ("ci".equalsIgnoreCase(normalized) && "entry_ci".equals(entry.id()))
                         || ("goc".equalsIgnoreCase(normalized) && "entry_goc".equals(entry.id()))
+                        || ("mtf".equalsIgnoreCase(normalized) && "mtf_start".equals(entry.id()))
+                        || ("mtf-start".equalsIgnoreCase(normalized) && "mtf_start".equals(entry.id()))
                         || ("scp-079".equalsIgnoreCase(normalized) && "scp079".equals(entry.id()))
+                        || ("cd-start".equalsIgnoreCase(normalized) && "scp079".equals(entry.id()))
+                        || ("c-d-start".equalsIgnoreCase(normalized) && "scp079".equals(entry.id()))
         ).findFirst();
     }
 

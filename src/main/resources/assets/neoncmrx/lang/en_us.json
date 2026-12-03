@@ -40,7 +40,8 @@
   "neoncmrx.subtitle.guileimusic": "Claymore Trigger Music",
   "neoncmrx.subtitle.entry_ci": "CI Raid Team Entry Music",
   "neoncmrx.subtitle.entry_goc": "GOC Strike Team Entry Music",
-  "neoncmrx.subtitle.scp079": "SCP-079",
+  "neoncmrx.subtitle.mtf_start": "MTF-start",
+  "neoncmrx.subtitle.cd_start": "C-D-start",
   "neoncmrx.entryanim.kind.chaos": "Chaos Insurgency Raid Team",
   "neoncmrx.entryanim.kind.goc": "The Global Occult Coalition Strike Team"
 }

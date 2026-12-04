@@ -379,7 +379,7 @@ public class RxSkillsMod {
         if (ModList.get().isLoaded("tacz")) {
             event.enqueueWork(GunRefitNetworking::register);
         }
-        LOGGER.info("[ForgeBreach] 模组已加载 v1.7.6（Forge 1.20.1），技能池 14 个；v1.7.6 新增 7 个 Fumo 摆件方块（poly_mesh 1:1 三角面、碰撞箱按模型顶点范围、右键可交互暂无效果）；v1.7.3 新增任意地点枪械改装（X 键，全部已注册且该枪可安装的配件可直接装卸，不消耗背包配件）；v1.7.4 混沌分裂者指挥官自带全类型创造弹药箱；v1.7.5 补齐 YSM 模型映射（无对应模型角色回退 default，scp811 暂未启用，sci_speedwone 不启用）；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标；新增 MTF-start，SCP-079 更名为 C-D-start）");
+        LOGGER.info("[ForgeBreach] 模组已加载 v1.7.7（Forge 1.20.1），技能池 14 个；v1.7.7 修复 1.7.6 的 Fumo 几何放在 geo/ 下被 GeckoLib 资源扫描解析导致整次资源重载失败（字体/音效全部丢失）的问题，几何改放 fumomesh/；v1.7.6 新增 7 个 Fumo 摆件方块（poly_mesh 1:1 三角面、碰撞箱按模型顶点范围、右键可交互暂无效果）；v1.7.3 新增任意地点枪械改装（X 键，全部已注册且该枪可安装的配件可直接装卸，不消耗背包配件）；v1.7.4 混沌分裂者指挥官自带全类型创造弹药箱；v1.7.5 补齐 YSM 模型映射（无对应模型角色回退 default，scp811 暂未启用，sci_speedwone 不启用）；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标；新增 MTF-start，SCP-079 更名为 C-D-start）");
     }
 
     /** 注册炮台与诡雷实体属性：50 血量、不移动、免疫击退（MOD 总线事件，必须在实体类型注册后生效）。 */

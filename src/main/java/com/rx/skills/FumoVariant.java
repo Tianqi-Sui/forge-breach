@@ -40,7 +40,7 @@ public enum FumoVariant {
         this.height = height;
     }
 
-    /** 资源/注册名后缀（fumo_reimu、geo/fumo/reimu.geo.json ...）。 */
+    /** 资源/注册名后缀（fumo_reimu、fumomesh/reimu.json ...）。 */
     public String id() {
         return this.id;
     }
@@ -79,9 +79,9 @@ public enum FumoVariant {
         return toBlocks(this.height);
     }
 
-    /** Bedrock 几何文件位置。 */
+    /** 几何文件位置（放在 fumomesh/ 而不是 geo/，避免 GeckoLib 的资源扫描去解析 poly_mesh）。 */
     public ResourceLocation geoLocation() {
-        return new ResourceLocation(RxSkillsMod.MOD_ID, "geo/fumo/" + this.id + ".geo.json");
+        return new ResourceLocation(RxSkillsMod.MOD_ID, "fumomesh/" + this.id + ".json");
     }
 
     /** 贴图位置（1024×1024，由 2048 原图降采样）。 */

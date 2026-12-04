@@ -57,6 +57,10 @@ public final class RxSkillsClient {
             event.registerEntityRenderer(RxSkillsMod.BLACK_HOLE_ENTITY.get(), BlackHoleEntityRenderer::new);
             event.registerEntityRenderer(RxSkillsMod.TURRET_ENTITY.get(), TurretRenderer::new);
             event.registerEntityRenderer(RxSkillsMod.CLAYMORE_ENTITY.get(), ClaymoreRenderer::new);
+            // v1.7.6：Fumo 摆件（poly_mesh 三角网格）方块实体渲染器
+            event.registerBlockEntityRenderer(RxSkillsMod.FUMO_BLOCK_ENTITY.get(), FumoBlockRenderer::new);
+            RxSkillsMod.LOGGER.info("[RxSkills] 客户端已注册 Fumo 摆件方块实体渲染器: blockEntityType={}",
+                    net.minecraft.world.level.block.entity.BlockEntityType.getKey(RxSkillsMod.FUMO_BLOCK_ENTITY.get()));
             RxSkillsMod.LOGGER.info("[RxSkills] 客户端已注册黑洞实体渲染器: entityType={}",
                     net.minecraft.world.entity.EntityType.getKey(RxSkillsMod.BLACK_HOLE_ENTITY.get()));
             RxSkillsMod.LOGGER.info("[RxSkills] 客户端已注册炮台实体渲染器(GeckoLib): entityType={}",
@@ -241,6 +245,12 @@ public final class RxSkillsClient {
         SkillHud.render(event.getGuiGraphics(), event.getPartialTick());
         WorkBarHud.render(event.getGuiGraphics(), event.getPartialTick());
         BroadcastHud.render(event.getGuiGraphics(), event.getPartialTick());
+    }
+
+    /** v1.7.6：进入世界后后台预解析全部 Fumo poly_mesh，避免首次看到摆件时卡顿。 */
+    @SubscribeEvent
+    public static void onPlayerLogin(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
+        FumoMeshCache.preloadAll();
     }
 
     /** SCP-912 角色禁用鼠标滚轮切换物品（原版滚轮滚动切换快捷栏物品）。 */

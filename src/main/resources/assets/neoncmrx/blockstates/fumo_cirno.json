@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=west": {
+      "model": "neoncmrx:block/fumo_cirno"
+    },
+    "facing=south": {
+      "model": "neoncmrx:block/fumo_cirno"
+    },
+    "facing=east": {
+      "model": "neoncmrx:block/fumo_cirno"
+    },
+    "facing=north": {
+      "model": "neoncmrx:block/fumo_cirno"
+    }
+  }
+}

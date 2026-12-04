@@ -1,5 +1,7 @@
 package com.rx.skills;
 
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -32,6 +34,8 @@ import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -159,6 +163,40 @@ public class RxSkillsMod {
             ITEMS.register("office_door",
                     () -> new BlockItem(OFFICE_DOOR_BLOCK.get(), new Item.Properties()));
 
+    /**
+     * Fumo 摆件（v1.7.6）：Steam 创意工坊 2242232335 的七个 Source 模型转成 Bedrock
+     * {@code poly_mesh}，每个变体注册成一个类似箱子的可交互方块实体方块。
+     * 方块本体不烘焙模型，由客户端 FumoBlockRenderer 直接绘制 1:1 三角面。
+     */
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MOD_ID);
+
+    public static final Map<FumoVariant, RegistryObject<Block>> FUMO_BLOCKS =
+            new EnumMap<>(FumoVariant.class);
+    public static final Map<FumoVariant, RegistryObject<Item>> FUMO_ITEMS =
+            new EnumMap<>(FumoVariant.class);
+
+    static {
+        for (FumoVariant variant : FumoVariant.values()) {
+            RegistryObject<Block> fumoBlock = BLOCKS.register(variant.blockId(),
+                    () -> new FumoBlock(variant, BlockBehaviour.Properties.of()
+                            .strength(0.6F, 1.0F)
+                            .sound(SoundType.WOOL)
+                            .noOcclusion()
+                            .dynamicShape()));
+            FUMO_BLOCKS.put(variant, fumoBlock);
+            FUMO_ITEMS.put(variant, ITEMS.register(variant.blockId(),
+                    () -> new BlockItem(fumoBlock.get(), new Item.Properties())));
+        }
+    }
+
+    /** 七个 Fumo 方块共用一个方块实体类型。 */
+    public static final RegistryObject<BlockEntityType<FumoBlockEntity>> FUMO_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("fumo",
+                    () -> BlockEntityType.Builder.of(FumoBlockEntity::new,
+                            FUMO_BLOCKS.values().stream().map(RegistryObject::get).toArray(Block[]::new))
+                            .build(null));
+
     /** 炮台刷怪蛋：深灰主色 + 亮灰斑点。实体类型必须延迟引用（物品注册阶段实体注册表可能未就绪，直接 get() 会抛 Registry Object not present）。 */
     public static final RegistryObject<Item> TURRET_SPAWN_EGG =
             ITEMS.register("turret_spawn_egg",
@@ -178,6 +216,9 @@ public class RxSkillsMod {
                         output.accept(TURRET_SPAWN_EGG.get());
                         output.accept(DOORLOCK_BLOCK_ITEM.get());
                         output.accept(OFFICE_DOOR_BLOCK_ITEM.get());
+                        for (RegistryObject<Item> fumoItem : FUMO_ITEMS.values()) {
+                            output.accept(fumoItem.get());
+                        }
                     })
                     .build());
 
@@ -187,6 +228,7 @@ public class RxSkillsMod {
         SOUND_EVENTS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
+        BLOCK_ENTITY_TYPES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::onAttributeCreate);
@@ -337,7 +379,7 @@ public class RxSkillsMod {
         if (ModList.get().isLoaded("tacz")) {
             event.enqueueWork(GunRefitNetworking::register);
         }
-        LOGGER.info("[ForgeBreach] 模组已加载 v1.7.5（Forge 1.20.1），技能池 14 个；v1.7.3 新增任意地点枪械改装（X 键，全部已注册且该枪可安装的配件可直接装卸，不消耗背包配件）；v1.7.4 混沌分裂者指挥官自带全类型创造弹药箱；v1.7.5 补齐 YSM 模型映射（无对应模型角色回退 default，scp811 暂未启用，sci_speedwone 不启用）；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标；新增 MTF-start，SCP-079 更名为 C-D-start）");
+        LOGGER.info("[ForgeBreach] 模组已加载 v1.7.6（Forge 1.20.1），技能池 14 个；v1.7.6 新增 7 个 Fumo 摆件方块（poly_mesh 1:1 三角面、碰撞箱按模型顶点范围、右键可交互暂无效果）；v1.7.3 新增任意地点枪械改装（X 键，全部已注册且该枪可安装的配件可直接装卸，不消耗背包配件）；v1.7.4 混沌分裂者指挥官自带全类型创造弹药箱；v1.7.5 补齐 YSM 模型映射（无对应模型角色回退 default，scp811 暂未启用，sci_speedwone 不启用）；控制面板支援刷新（CI/GOC）、观察者角色、死亡复活旁观者模式、EntryAnims 入场动画与阵营音乐；观察者回退正版皮肤，入场动画隐藏 HUD/聊天栏/物品栏与本地模型，动画全屏铺满且 CI 警告条始终居中；角色纸位于 slot 17；控制面板音效播放 + /startsound（音效实时跟随目标；新增 MTF-start，SCP-079 更名为 C-D-start）");
     }
 
     /** 注册炮台与诡雷实体属性：50 血量、不移动、免疫击退（MOD 总线事件，必须在实体类型注册后生效）。 */

@@ -65,5 +65,12 @@
   "gui.neoncmrx.refit.msg.unknown": "该配件未注册",
   "gui.neoncmrx.refit.msg.type_mismatch": "配件类型不匹配",
   "gui.neoncmrx.refit.msg.incompatible": "该配件无法安装到此枪械",
-  "gui.neoncmrx.refit.msg.empty_slot": "该槽位没有已安装的配件"
+  "gui.neoncmrx.refit.msg.empty_slot": "该槽位没有已安装的配件",
+  "block.neoncmrx.fumo_reimu": "Fumo 灵梦",
+  "block.neoncmrx.fumo_cirno": "Fumo 琪露诺",
+  "block.neoncmrx.fumo_flandere": "Fumo 芙兰",
+  "block.neoncmrx.fumo_inu": "Fumo 犬走椛",
+  "block.neoncmrx.fumo_remilia": "Fumo 蕾米莉亚",
+  "block.neoncmrx.fumo_yuuka": "Fumo 幽香",
+  "block.neoncmrx.fumo_yuyu": "Fumo 幽幽子"
 }

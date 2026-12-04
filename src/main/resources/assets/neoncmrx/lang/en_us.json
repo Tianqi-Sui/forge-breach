@@ -65,5 +65,12 @@
   "gui.neoncmrx.refit.msg.unknown": "Unknown attachment",
   "gui.neoncmrx.refit.msg.type_mismatch": "Attachment type mismatch",
   "gui.neoncmrx.refit.msg.incompatible": "This attachment does not fit this gun",
-  "gui.neoncmrx.refit.msg.empty_slot": "That slot is empty"
+  "gui.neoncmrx.refit.msg.empty_slot": "That slot is empty",
+  "block.neoncmrx.fumo_reimu": "Fumo Reimu",
+  "block.neoncmrx.fumo_cirno": "Fumo Cirno",
+  "block.neoncmrx.fumo_flandere": "Fumo Flandre",
+  "block.neoncmrx.fumo_inu": "Fumo Inu",
+  "block.neoncmrx.fumo_remilia": "Fumo Remilia",
+  "block.neoncmrx.fumo_yuuka": "Fumo Yuuka",
+  "block.neoncmrx.fumo_yuyu": "Fumo Yuyu"
 }

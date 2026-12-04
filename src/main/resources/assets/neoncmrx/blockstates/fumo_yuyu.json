@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=west": {
+      "model": "neoncmrx:block/fumo_yuyu"
+    },
+    "facing=south": {
+      "model": "neoncmrx:block/fumo_yuyu"
+    },
+    "facing=east": {
+      "model": "neoncmrx:block/fumo_yuyu"
+    },
+    "facing=north": {
+      "model": "neoncmrx:block/fumo_yuyu"
+    }
+  }
+}

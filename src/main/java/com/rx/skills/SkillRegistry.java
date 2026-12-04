@@ -8,14 +8,14 @@ import java.util.Optional;
 /**
  * 技能注册表（全局单例）。
  * <p>
- * 一个角色最多可拥有 {@link #MAX_SKILLS}（10）个技能，槽位从左到右为 1~10，
- * 分别对应默认快捷键 R、G、Z、B、V、U、O、K、L、J（v1.2.7 由 9 扩至 10）。
+ * 玩家身上固定 4 个技能槽，槽位从左到右为 1~4，分别对应默认快捷键 R、G、Z、B；
+ * 技能池里的技能总数不受限，但一个玩家最多同时装备 {@link #MAX_SKILLS}（4）个。
  * <p>
  * 当前版本玩家默认拥有 1 号槽位的血怒技能；后续版本可扩展为按玩家实例管理。
  */
 public final class SkillRegistry {
-    /** 角色最大技能数（v1.3.1 由 10 扩至 11，同步诡雷技能占 11 号槽；v1.3.3 由 11 扩至 12，监控黑入占 12 号槽；v1.3.5 由 12 扩至 13，绝对抗性占 13 号槽；v1.5.0 由 13 扩至 14，隐身斗篷占 14 号槽） */
-    public static final int MAX_SKILLS = 14;
+    /** 玩家可装备的技能数量 = 技能槽数量（v1.7.9 由 14 收敛为 4，与 {@code SkillKeybinds.SLOT_COUNT} 一致） */
+    public static final int MAX_SKILLS = 4;
 
     private static final SkillRegistry INSTANCE = new SkillRegistry();
 

@@ -47,12 +47,19 @@ public final class PlayerSkillManager {
             }
             return list;
         });
+        // v1.7.9：技能槽固定 4 个，旧存档里超过 4 个的技能截断（只保留前 4 个）
+        List<String> stored = playerSkillIds.get(playerId);
+        if (stored != null && stored.size() > SkillRegistry.MAX_SKILLS) {
+            playerSkillIds.put(playerId, new ArrayList<>(stored.subList(0, SkillRegistry.MAX_SKILLS)));
+        }
     }
 
-    /** 玩家已分配技能 id 列表（按槽位顺序，只读副本）。 */
+    /** 玩家已分配技能 id 列表（按槽位顺序，只读副本；最多 {@link SkillRegistry#MAX_SKILLS} 个）。 */
     public List<String> getSkillIds(UUID playerId) {
         ensureDefault(playerId);
-        return Collections.unmodifiableList(new ArrayList<>(playerSkillIds.get(playerId)));
+        List<String> stored = playerSkillIds.get(playerId);
+        int max = Math.min(stored.size(), SkillRegistry.MAX_SKILLS);
+        return Collections.unmodifiableList(new ArrayList<>(stored.subList(0, max)));
     }
 
     /** 玩家已拥有技能数量。 */

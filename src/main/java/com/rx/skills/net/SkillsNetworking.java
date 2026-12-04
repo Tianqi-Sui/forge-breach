@@ -243,7 +243,7 @@ public final class SkillsNetworking {
                     }
                     case 1 -> player.displayClientMessage(Component.literal("§c【技能管理】技能 " + msg.skillId + " 不存在"), true);
                     case 2 -> player.displayClientMessage(Component.literal("§c【技能管理】" + msg.targetName + " 已拥有技能 " + msg.skillId), true);
-                    case 3 -> player.displayClientMessage(Component.literal("§c【技能管理】无法添加，技能数量已达上限"), true);
+                    case 3 -> player.displayClientMessage(Component.literal("§c【技能管理】无法添加，" + SkillRegistry.MAX_SKILLS + " 个技能槽已满（右键删除已有技能可空出槽位）"), true);
                     default -> {
                     }
                 }

@@ -11,32 +11,26 @@ import org.lwjgl.glfw.GLFW;
 /**
  * 技能快捷键绑定（Forge 1.20.1 移植版，行为与 Fabric 版一致）。
  * <p>
- * 从左到右共 14 个技能槽（v1.3.1 由 10 扩至 11；v1.3.3 由 11 扩至 12；v1.3.5 由 12 扩至 13；v1.5.0 由 13 扩至 14），
- * 默认快捷键分别为 R、G、Z、B、V、U、O、K、L、J、N、H、Y、I，
- * 对应 1~14 号技能，可在“设置 → 控制 → Rx技能”中改键；HUD 图标左上角显示当前实际绑定的键。
+ * 固定 4 个技能槽（v1.7.9 由此前的「一个技能一个槽位、最多 14 个」收敛为 4 个），
+ * 默认快捷键分别为 R、G、Z、B，对应 1~4 号技能槽，
+ * 可在“设置 → 控制 → Rx技能”中改键；HUD 图标左上角显示当前实际绑定的键。
+ * 技能本身只占槽位，不再随技能数量增长而新增按键。
  * M 键（{@link #MANAGE_KEY}）开关技能管理页面。
  */
 public final class SkillKeybinds {
-    /** 14 个技能槽的默认 GLFW 键码（避开 F/C/T 等原版冲突键） */
+    /** 技能槽数量：固定 4 个 */
+    public static final int SLOT_COUNT = 4;
+
+    /** 4 个技能槽的默认 GLFW 键码（避开 F/C/T 等原版冲突键） */
     public static final int[] KEY_GLFW = {
             GLFW.GLFW_KEY_R,
             GLFW.GLFW_KEY_G,
             GLFW.GLFW_KEY_Z,
-            GLFW.GLFW_KEY_B,
-            GLFW.GLFW_KEY_V,
-            GLFW.GLFW_KEY_U,
-            GLFW.GLFW_KEY_O,
-            GLFW.GLFW_KEY_K,
-            GLFW.GLFW_KEY_L,
-            GLFW.GLFW_KEY_J,
-            GLFW.GLFW_KEY_N,
-            GLFW.GLFW_KEY_H,
-            GLFW.GLFW_KEY_Y,
-            GLFW.GLFW_KEY_I
+            GLFW.GLFW_KEY_B
     };
 
-    /** 14 个技能槽对应的按键绑定 */
-    private static final KeyMapping[] KEY_BINDINGS = new KeyMapping[14];
+    /** 4 个技能槽对应的按键绑定 */
+    private static final KeyMapping[] KEY_BINDINGS = new KeyMapping[SLOT_COUNT];
 
     /** 技能管理页开关按键（默认 M 键，可在控制中改键） */
     public static KeyMapping MANAGE_KEY;
